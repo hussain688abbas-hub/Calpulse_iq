@@ -32,6 +32,19 @@ jobs:
           touch site/.nojekyll
           test -f site/index.html
 
+      - name: Inspect Supabase integration safely
+        run: |
+          python - <<'PY'
+          import re
+          p='site/index.html'
+          s=open(p,encoding='utf-8').read()
+          print('HTML_BYTES',len(s))
+          for i,line in enumerate(s.splitlines(),1):
+            if re.search(r'supabase|createClient|SUPABASE',line,re.I):
+              safe=re.sub(r'(eyJ[a-zA-Z0-9._-]{20,}|sb_(?:publishable|secret)_[A-Za-z0-9_-]+)', '[REDACTED]', line)
+              print(f'{i}: {safe[:600]}')
+          PY
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
