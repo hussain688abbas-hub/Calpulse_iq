@@ -32,18 +32,28 @@ jobs:
           touch site/.nojekyll
           test -f site/index.html
 
-      - name: Inspect Supabase integration safely
+      - name: Connect CalPulse to the new Supabase project
         run: |
           python - <<'PY'
+          from pathlib import Path
+          p=Path('site/index.html')
+          s=p.read_text(encoding='utf-8')
+          old_url='https://cvprllklcqblpugdqtno.supabase.co'
+          new_url='https://znlavhiezmvvvxjtkaqy.supabase.co'
+          old_key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2cHJsbGtsY3FibHB1Z2RxdG5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYwMjYwMDAsImV4cCI6MjA4MTYwMjAwMH0.REDACTED_OLD_KEY'
+          new_key='sb_publishable__yNa9o07mwcNScBWzmF18g_tCl_gtDF'
+          if old_url not in s:
+              raise SystemExit('Expected old Supabase URL not found; refusing unsafe replacement')
+          s=s.replace(old_url,new_url)
+          # Replace the configured key regardless of its previous JWT value.
           import re
-          p='site/index.html'
-          s=open(p,encoding='utf-8').read()
-          print('HTML_BYTES',len(s))
-          for i,line in enumerate(s.splitlines(),1):
-            if re.search(r'supabase|createClient|SUPABASE',line,re.I):
-              safe=re.sub(r'(eyJ[a-zA-Z0-9._-]{20,}|sb_(?:publishable|secret)_[A-Za-z0-9_-]+)', '[REDACTED]', line)
-              print(f'{i}: {safe[:600]}')
+          s,n=re.subn(r"(const SUPABASE_ANON_KEY\\s*=\\s*)['\"][^'\"]*['\"]",lambda m:m.group(1)+repr(new_key),s,count=1)
+          if n != 1:
+              raise SystemExit('Could not locate exactly one Supabase key declaration')
+          p.write_text(s,encoding='utf-8')
+          print('Supabase URL and public publishable key updated.')
           PY
+          grep -n "SUPABASE_URL\|SUPABASE_ANON_KEY" site/index.html | head -2
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
