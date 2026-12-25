@@ -383,6 +383,26 @@ main{max-width:1320px;padding-top:30px}
 }
 @media(prefers-reduced-motion:reduce){.intro-visual img,.intro-progress i{transition:none!important}}
 
+
+
+/* Account flow and page alignment fixes */
+#pg-acc{max-width:680px;margin:0 auto}
+#pg-acc #accGuest,#pg-acc #accUser{max-width:100%;margin:0 auto}
+#pg-acc .lead{max-width:62ch;line-height:1.9}
+#pg-acc .field{display:block;width:100%;min-height:52px;margin:7px 0 16px;text-align:left;direction:ltr}
+#pg-acc .row-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+#pg-acc h2{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+#pg-acc .faq{margin-bottom:12px}
+#pg-acc .faq button{min-height:54px}
+#pg-setup{max-width:780px;margin:0 auto}
+#pg-meals,#pg-fav,#pg-hist{max-width:1120px;margin:0 auto}
+@media(max-width:600px){
+ #pg-acc{padding-bottom:24px}
+ #pg-acc .row-btns{grid-template-columns:1fr}
+ #pg-acc .row-btns .btn{width:100%}
+ #pg-acc .card{padding:18px}
+}
+
 </style>
 </head>
 <body>
@@ -1035,7 +1055,11 @@ main{max-width:1320px;padding-top:30px}
       if(error){ $('#authErr').textContent=sbErr(error); return; }
       user=(data&&data.user)||null;
       if(kind==='up' && !data.session) { toast('أرسلنا رابط تأكيد للإيميل، أكده وبعدين سجّل دخول.','success'); return; }
-      await pullCloud(); renderAcc(); toast('تم تسجيل الدخول','success');
+      await pullCloud();
+      renderAcc();
+      toast('تم تسجيل الدخول','success');
+      if(S.profile && !S.profile.blocked) go('home');
+      else go('setup');
     }catch(err){
       console.error('Authentication request failed:',err);
       $('#authErr').textContent=sbErr(err);
