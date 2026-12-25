@@ -216,6 +216,27 @@ body{background:radial-gradient(ellipse at 85% 0%,#E5F1E9 0,transparent 34%),var
   .app{box-shadow:none}
 }
 
+
+  /* Motivational photo carousel */
+  .motivation{height:190px;position:relative;overflow:hidden;border-radius:20px;margin:0 0 16px;background:#244b37;isolation:isolate;box-shadow:0 10px 24px rgba(24,70,43,.12)}
+  .motivation img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:photoReveal .8s ease both}
+  .motivation-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,17,.12),rgba(8,28,17,.82) 75%),linear-gradient(0deg,rgba(8,28,17,.28),transparent 65%)}
+  .motivation-copy{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 22px;color:white;text-shadow:0 1px 5px rgba(0,0,0,.18)}
+  .motivation-copy span{font-size:11px;font-weight:800;letter-spacing:.5px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 10px;margin-bottom:8px;backdrop-filter:blur(5px)}
+  .motivation-copy b{font-size:21px;line-height:1.35;font-weight:800}
+  .motivation-copy p{font-size:13px;margin-top:5px;color:rgba(255,255,255,.92)}
+  .motivation-dots{display:flex;gap:5px;margin-top:11px;direction:ltr}
+  .motivation-dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.5);transition:width .3s ease}
+  .motivation-dots i.active{width:20px;background:#fff}
+  @keyframes photoReveal{from{opacity:.55;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+  @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .hero .ring{animation:softFloat 4s ease-in-out infinite}
+  .stat .bar i{position:relative;overflow:hidden}
+  .stat .bar i::after{content:'';position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:barShimmer 3.2s ease-in-out infinite}
+  @keyframes barShimmer{55%,100%{transform:translateX(120%)}}
+  @media(min-width:900px){.motivation{height:220px;margin-bottom:20px}.motivation-copy{padding:26px 30px}.motivation-copy b{font-size:25px}}
+  @media(prefers-reduced-motion:reduce){.motivation img,.hero .ring,.stat .bar i::after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -232,6 +253,12 @@ body{background:radial-gradient(ellipse at 85% 0%,#E5F1E9 0,transparent 34%),var
     <section class="page" id="pg-home" aria-labelledby="homeTitle">
       <h1 id="homeTitle">ابدأ اليوم</h1>
       <p class="lead" id="greet"></p>
+      <section class="motivation" id="motivationCard" aria-label="رسالة تحفيزية يومية">
+        <img id="motivationImg" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1100&q=85" alt="وجبة صحية ملونة" loading="eager">
+        <div class="motivation-shade"></div>
+        <div class="motivation-copy"><span>خطوة صغيرة كل يوم</span><b id="motivationTitle">صحتك تستاهل اهتمامك</b><p id="motivationText">اختياراتك اليوم تصنع فرق باچر.</p><div class="motivation-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></div></div>
+      </section>
+
 
       <div id="setupPrompt" class="card" hidden>
         <b>ما حسبنا احتياجك بعد</b>
@@ -926,6 +953,26 @@ body{background:radial-gradient(ellipse at 85% 0%,#E5F1E9 0,transparent 34%),var
     const {data}=await sb.auth.getSession();
     user=(data&&data.session&&data.session.user)||null;
     if(user) await pullCloud();
+  }
+
+
+  /* rotating motivational messages and healthy-food photography */
+  const motivationSlides=[
+    {img:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1100&q=85',alt:'وجبة صحية ملونة',tag:'خطوة صغيرة كل يوم',title:'صحتك تستاهل اهتمامك',text:'اختياراتك اليوم تصنع فرق باچر.'},
+    {img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1100&q=85',alt:'تمرين ولياقة بدنية',tag:'استمر ولا تستعجل',title:'كل حركة إلها قيمة',text:'مو لازم تكون مثالي، المهم تستمر.'},
+    {img:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85',alt:'طعام صحي طازج',tag:'غذاء متوازن',title:'وازن وجبتك، مو حياتك كلها',text:'التقدم الحقيقي يجي من العادات البسيطة.'}
+  ];
+  let motivationIndex=0;
+  function showMotivation(index){
+    const slide=motivationSlides[index],img=$('#motivationImg');
+    if(!slide||!img)return;
+    img.style.animation='none'; void img.offsetWidth; img.src=slide.img; img.alt=slide.alt; img.style.animation='';
+    $('#motivationTitle').textContent=slide.title; $('#motivationText').textContent=slide.text;
+    const tag=$('#motivationCard .motivation-copy span'); if(tag)tag.textContent=slide.tag;
+    $('#motivationCard .motivation-dots i').forEach((dot,i)=>dot.classList.toggle('active',i===index));
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(()=>{motivationIndex=(motivationIndex+1)%motivationSlides.length;showMotivation(motivationIndex);},6500);
   }
 
   /* ---------- boot ---------- */
