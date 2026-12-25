@@ -217,27 +217,6 @@ body{background:radial-gradient(ellipse at 85% 0%,#E5F1E9 0,transparent 34%),var
 }
 
 
-  /* Motivational photo carousel */
-  .motivation{height:190px;position:relative;overflow:hidden;border-radius:20px;margin:0 0 16px;background:#244b37;isolation:isolate;box-shadow:0 10px 24px rgba(24,70,43,.12)}
-  .motivation img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:photoReveal .8s ease both}
-  .motivation-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,17,.12),rgba(8,28,17,.82) 75%),linear-gradient(0deg,rgba(8,28,17,.28),transparent 65%)}
-  .motivation-copy{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 22px;color:white;text-shadow:0 1px 5px rgba(0,0,0,.18)}
-  .motivation-copy span{font-size:11px;font-weight:800;letter-spacing:.5px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 10px;margin-bottom:8px;backdrop-filter:blur(5px)}
-  .motivation-copy b{font-size:21px;line-height:1.35;font-weight:800}
-  .motivation-copy p{font-size:13px;margin-top:5px;color:rgba(255,255,255,.92)}
-  .motivation-dots{display:flex;gap:5px;margin-top:11px;direction:ltr}
-  .motivation-dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.5);transition:width .3s ease}
-  .motivation-dots i.active{width:20px;background:#fff}
-  @keyframes photoReveal{from{opacity:.55;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
-  @keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  .hero .ring{animation:softFloat 4s ease-in-out infinite}
-  .stat .bar i{position:relative;overflow:hidden}
-  .stat .bar i::after{content:'';position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:barShimmer 3.2s ease-in-out infinite}
-  @keyframes barShimmer{55%,100%{transform:translateX(120%)}}
-  @media(min-width:900px){.motivation{height:220px;margin-bottom:20px}.motivation-copy{padding:26px 30px}.motivation-copy b{font-size:25px}}
-  @media(prefers-reduced-motion:reduce){.motivation img,.hero .ring,.stat .bar i::after{animation:none!important}}
-
-
 /* CalPulse — Cronometer-inspired premium visual system */
 :root{
  --bg:#252a3d;--card:#fff;--ink:#252a3d;--ink2:#687080;--line:#e6e8ee;
@@ -312,6 +291,69 @@ h2{color:#fff;font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){.motivation img,.hero .ring,.stat .bar i::after{animation:none!important}}
 
+
+/* CalPulse welcome experience — clean editorial layout */
+:root{--bg:#f5f7f4;--card:#fff;--ink:#1d3026;--ink2:#68776e;--line:#e4eae5;--green:#237a52;--green-d:#185c3c;--green-s:#e8f3ec;--r:18px}
+html,body{background:#f5f7f4!important;color:var(--ink)}
+body{background:radial-gradient(ellipse at 12% 0%,#e6f1e9 0,transparent 36%),#f5f7f4!important}
+.topbar{background:rgba(255,255,255,.92);color:var(--ink);border-bottom:1px solid var(--line);padding:16px max(20px,calc((100vw - 1320px)/2))}
+.brand{color:#185c3c}.brand small{color:#68776e}
+.date-pill{background:#fff;color:#68776e;border-color:var(--line)}
+main{max-width:1320px;padding-top:30px}
+#pg-home{max-width:1220px;margin:0 auto}
+#pg-home>h1,#pg-home>.lead{display:none}
+.intro-landing{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);gap:clamp(28px,5vw,76px);align-items:center;padding:22px 0 42px;direction:rtl}
+.intro-visual{position:relative;min-height:540px;height:min(66vh,680px);border-radius:26px;overflow:hidden;background:#dce9df;box-shadow:0 24px 60px rgba(27,65,43,.13)}
+.intro-visual img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transform:scale(1.02);transition:opacity .42s ease,transform 6.5s ease}
+.intro-visual img.is-changing{opacity:.08;transform:scale(1.07)}
+.intro-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,31,20,.78),rgba(10,31,20,.04) 72%),linear-gradient(90deg,rgba(10,31,20,.08),transparent)}
+.intro-caption{position:absolute;bottom:0;right:0;left:0;padding:clamp(24px,4vw,46px);color:white}
+.intro-kicker{display:inline-block;font-size:10px;font-weight:800;letter-spacing:2px;color:#e3f0e7;margin-bottom:12px}
+.intro-caption strong{display:block;font-size:clamp(25px,3vw,39px);line-height:1.35;font-weight:800}
+.intro-caption p{font-size:15px;color:rgba(255,255,255,.9);margin-top:8px;max-width:430px}
+.intro-progress{display:flex;gap:6px;direction:ltr;margin-top:22px}
+.intro-progress i{height:4px;width:22px;border-radius:8px;background:rgba(255,255,255,.48);transition:width .3s ease}
+.intro-progress i.active{width:42px;background:#fff}
+.intro-content{max-width:560px;padding:22px 0}
+.intro-label{display:inline-block;color:var(--green-d);background:var(--green-s);border-radius:99px;padding:6px 13px;font-size:12px;font-weight:800}
+.intro-content h2{font-size:clamp(32px,4vw,51px);line-height:1.25;color:#1d3026;margin:20px 0 13px;letter-spacing:-1px}
+.intro-content h2 em{font-style:normal;color:var(--green)}
+.intro-description{font-size:16px;line-height:1.9;color:#65736b;max-width:520px}
+.intro-features{display:grid;gap:0;margin:27px 0 26px}
+.intro-features article{display:flex;gap:15px;align-items:center;padding:15px 0;border-bottom:1px solid #e3eae4}
+.feature-mark{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0;border-radius:13px;background:#e8f3ec;color:#237a52;font-size:12px;font-weight:800;direction:ltr}
+.intro-features b{display:block;color:#25382d;font-size:15px}
+.intro-features small{display:block;color:#78847c;font-size:12.5px;margin-top:3px}
+.intro-actions{display:flex;gap:12px;max-width:440px}
+.intro-actions .btn{min-height:54px}
+.intro-actions .btn-g{background:#fff;border-color:#dfe7e0}
+.intro-footnote{font-size:12px;color:#7a877f;margin-top:13px}
+#setupPrompt{max-width:680px;margin:20px auto}
+#homeMain{color:var(--ink)}
+#homeMain h2{color:var(--ink)}
+.card,.stat,.slot,.food,.faq{box-shadow:0 8px 26px rgba(26,57,38,.055);border-color:#e4eae5}
+.hero{background:linear-gradient(130deg,#fff,#f1f8f3);color:#1d3026}
+.hero-text .big{color:#1d3026}.hero-text .muted{color:#68776e}
+.stat{background:#fff}.stat .k,.stat .of{color:#68776e}.stat .v{color:#1d3026}
+.btn-p{background:#237a52;box-shadow:0 6px 16px rgba(35,122,82,.15)}
+.btn-p:hover:not(:disabled){background:#185c3c}
+.bnav{background:rgba(255,255,255,.97);border-color:#e4eae5}
+.bnav button{color:#68776e}.bnav button[aria-current=page]{color:#185c3c;background:#e8f3ec}
+@media(max-width:850px){
+ main{padding:12px 18px 110px}
+ .intro-landing{grid-template-columns:1fr;gap:20px;padding:8px 0 28px}
+ .intro-visual{height:clamp(270px,58vw,430px);min-height:0;border-radius:20px}
+ .intro-caption{padding:22px}
+ .intro-caption strong{font-size:27px}
+ .intro-content{padding:6px 2px}
+ .intro-content h2{font-size:34px;margin:14px 0 10px}
+ .intro-description{font-size:14px}
+ .intro-features{margin:18px 0}
+ .intro-actions{max-width:none}
+ .intro-actions .btn{font-size:14px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){.intro-visual img,.intro-progress i{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -334,6 +376,34 @@ h2{color:#fff;font-size:21px}
         <div class="motivation-copy"><span>خطوة صغيرة كل يوم</span><b id="motivationTitle">صحتك تستاهل اهتمامك</b><p id="motivationText">اختياراتك اليوم تصنع فرق باچر.</p><div class="motivation-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></div></div>
       </section>
 
+
+      <section id="introLanding" class="intro-landing" hidden>
+        <div class="intro-visual">
+          <img id="introPhoto" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1400&q=88" alt="وجبة صحية متوازنة" loading="eager">
+          <div class="intro-overlay"></div>
+          <div class="intro-caption">
+            <span class="intro-kicker">CALPULSE · HEALTHY LIFESTYLE</span>
+            <strong id="introPhotoTitle">غذاؤك أوضح، وقراراتك أذكى</strong>
+            <p id="introPhotoText">تابع أكلك وتعرّف على احتياج جسمك بخطوات بسيطة.</p>
+            <div class="intro-progress"><i class="active"></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="intro-content">
+          <span class="intro-label">منصة التغذية اليومية</span>
+          <h2>اهتم بصحتك، <em>بلا تعقيد.</em></h2>
+          <p class="intro-description">CalPulse يساعدك تفهم احتياج جسمك من السعرات، تسجل وجباتك، وتتابع البروتين والكاربوهيدرات والدهون من مكان واحد.</p>
+          <div class="intro-features">
+            <article><span class="feature-mark">01</span><div><b>احسب احتياجك اليومي</b><small>هدف سعرات تقديري حسب بياناتك ونشاطك.</small></div></article>
+            <article><span class="feature-mark">02</span><div><b>سجّل وجباتك بسهولة</b><small>تابع الأكلات والسعرات والمغذيات خلال اليوم.</small></div></article>
+            <article><span class="feature-mark">03</span><div><b>راقب تقدمك</b><small>شوف المتبقي من هدفك وراجع سجل أيامك.</small></div></article>
+          </div>
+          <div class="intro-actions">
+            <button class="btn btn-p" data-go="setup">ابدأ مجاناً</button>
+            <button class="btn btn-g" data-go="acc">عندي حساب</button>
+          </div>
+          <p class="intro-footnote">ابدأ بحساب احتياجك أولاً. التسجيل مو مطلوب حتى تجرّب الحاسبة.</p>
+        </div>
+      </section>
 
       <div id="setupPrompt" class="card" hidden>
         <b>ما حسبنا احتياجك بعد</b>
@@ -640,7 +710,8 @@ h2{color:#fff;font-size:21px}
     $('#todayPill').textContent=new Date().toLocaleDateString('ar-IQ',{weekday:'long',day:'numeric',month:'short'});
     $('#greet').textContent=greeting();
     const p=S.profile;
-    $('#setupPrompt').hidden=!!p;
+    $('#setupPrompt').hidden=true;
+    $('#introLanding').hidden=!!p;
     $('#homeMain').hidden=!p;
     if(!p) return;
     if(p.blocked){ $('#homeMain').hidden=true; $('#setupPrompt').hidden=false; $('#setupPrompt').querySelector('b').textContent='ننصحك تراجع مختص قبل ما نحسب خطة'; return; }
@@ -1031,24 +1102,27 @@ h2{color:#fff;font-size:21px}
   }
 
 
-  /* rotating motivational messages and healthy-food photography */
-  const motivationSlides=[
-    {img:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1100&q=85',alt:'وجبة صحية ملونة',tag:'خطوة صغيرة كل يوم',title:'صحتك تستاهل اهتمامك',text:'اختياراتك اليوم تصنع فرق باچر.'},
-    {img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1100&q=85',alt:'تمرين ولياقة بدنية',tag:'استمر ولا تستعجل',title:'كل حركة إلها قيمة',text:'مو لازم تكون مثالي، المهم تستمر.'},
-    {img:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85',alt:'طعام صحي طازج',tag:'غذاء متوازن',title:'وازن وجبتك، مو حياتك كلها',text:'التقدم الحقيقي يجي من العادات البسيطة.'}
+  /* Landing photography carousel: calm cross-fades, no rapid motion */
+  const introSlides=[
+    {img:'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1400&q=88',alt:'وجبة صحية متوازنة',title:'غذاؤك أوضح، وقراراتك أذكى',text:'تابع أكلك وتعرّف على احتياج جسمك بخطوات بسيطة.'},
+    {img:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=88',alt:'مكونات طازجة ووجبة مغذية',title:'التوازن يبدأ من اختياراتك',text:'افهم مكونات وجباتك وتابع المغذيات الأساسية.'},
+    {img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=88',alt:'نشاط بدني ولياقة',title:'خطوات صغيرة تصنع فرقاً',text:'تابع تقدمك اليومي وخلّي أهدافك أقرب.'}
   ];
-  let motivationIndex=0;
-  function showMotivation(index){
-    const slide=motivationSlides[index],img=$('#motivationImg');
-    if(!slide||!img)return;
-    img.style.animation='none'; void img.offsetWidth; img.src=slide.img; img.alt=slide.alt; img.style.animation='';
-    $('#motivationTitle').textContent=slide.title; $('#motivationText').textContent=slide.text;
-    const tag=$('#motivationCard .motivation-copy span'); if(tag)tag.textContent=slide.tag;
-    $('#motivationCard .motivation-dots i').forEach((dot,i)=>dot.classList.toggle('active',i===index));
+  let introIndex=0;
+  function rotateIntro(){
+    if(!$('#introLanding')||$('#introLanding').hidden)return;
+    introIndex=(introIndex+1)%introSlides.length;
+    const slide=introSlides[introIndex],img=$('#introPhoto');
+    img.classList.add('is-changing');
+    setTimeout(()=>{
+      img.src=slide.img;img.alt=slide.alt;
+      $('#introPhotoTitle').textContent=slide.title;
+      $('#introPhotoText').textContent=slide.text;
+      $$('.intro-progress i').forEach((dot,i)=>dot.classList.toggle('active',i===introIndex));
+      img.classList.remove('is-changing');
+    },420);
   }
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    setInterval(()=>{motivationIndex=(motivationIndex+1)%motivationSlides.length;showMotivation(motivationIndex);},6500);
-  }
+  setInterval(rotateIntro,6500);
 
   /* ---------- boot ---------- */
   initAuth().finally(()=>{
