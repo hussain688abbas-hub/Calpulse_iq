@@ -55,6 +55,14 @@ jobs:
           PY
           grep -n "SUPABASE_URL\|SUPABASE_ANON_KEY" site/index.html | head -2
 
+      - name: Publish the maintained CalPulse homepage
+        run: |
+          cp index.html site/index.html
+          test -s site/index.html
+          grep -q 'id="introLanding"' site/index.html
+          grep -q 'ابدأ مجاناً' site/index.html
+          echo 'Published the maintained root index.html with the welcome landing page.'
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
