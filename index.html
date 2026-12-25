@@ -237,6 +237,81 @@ body{background:radial-gradient(ellipse at 85% 0%,#E5F1E9 0,transparent 34%),var
   @media(min-width:900px){.motivation{height:220px;margin-bottom:20px}.motivation-copy{padding:26px 30px}.motivation-copy b{font-size:25px}}
   @media(prefers-reduced-motion:reduce){.motivation img,.hero .ring,.stat .bar i::after{animation:none!important}}
 
+
+/* CalPulse — Cronometer-inspired premium visual system */
+:root{
+ --bg:#252a3d;--card:#fff;--ink:#252a3d;--ink2:#687080;--line:#e6e8ee;
+ --green:#ff6b35;--green-d:#df5426;--green-s:#fff0e9;
+ --amber:#e6a23c;--danger:#b5482c;--danger-s:#fbeee9;--r:20px;
+}
+html,body{background:#252a3d!important;color:#fff}
+body{background:radial-gradient(ellipse at 82% 4%,rgba(255,107,53,.13),transparent 30%),#252a3d!important}
+.app{max-width:100%;background:transparent;box-shadow:none}
+.topbar{background:rgba(37,42,61,.96);border-bottom:1px solid rgba(255,255,255,.12);padding:18px max(22px,calc((100vw - 1380px)/2)) 15px;color:#fff}
+.brand{color:#fff;font-size:25px}.brand small{color:#c3c8d4}
+.date-pill{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);color:#fff}
+main{max-width:1440px;margin:0 auto;padding:24px 34px 120px}
+h1{font-size:clamp(28px,3.3vw,48px);color:#fff;font-weight:800;letter-spacing:-.7px}
+.lead{color:#c5cad5;font-size:15px}
+h2{color:#fff;font-size:21px}
+.card,.stat,.slot,.food,.faq{border:1px solid rgba(20,30,50,.08);box-shadow:0 12px 30px rgba(8,12,25,.14)}
+.card{border-radius:20px;padding:22px}
+.hero{background:#fff;color:var(--ink);min-height:190px}
+.hero-text .big{color:#252a3d}.hero-text .muted{color:#687080}
+.ring .val{stroke:#ff6b35}.ring.over .val{stroke:#e6a23c}
+.stat{background:#fff;border-radius:17px;padding:18px}
+.stat .k,.stat .of{color:#70798a}.stat .v{color:#252a3d}
+.bar{background:#edf0f4}.bar i{background:#ff6b35}
+.bar.p i{background:#57bd88}.bar.c i{background:#42c7ce}.bar.f i{background:#b77acb}
+.btn-p{background:#ff6b35;color:#fff;box-shadow:0 7px 18px rgba(255,107,53,.22)}
+.btn-p:hover:not(:disabled){background:#e95b2b}
+.btn-g{background:#fff;color:#252a3d;border-color:#e2e5eb}
+.tab{background:#fff;color:#343b4e;border-color:#e1e5eb}
+.tab[aria-pressed=true]{background:#ff6b35;border-color:#ff6b35;color:#fff}
+.field{background:#fff;border-color:#dfe3e9;color:#252a3d}
+.slot,.food,.faq{background:#fff}
+.slot-h,.food-h,.faq button{color:#252a3d}
+.food-ico{background:#fff0e9}
+.opt{background:#fff;color:#252a3d;border-color:#e2e5eb}
+.opt[aria-pressed=true]{background:#fff0e9;border-color:#ff6b35}
+.check{background:#fff;color:#252a3d;border-color:#e2e5eb}
+.notice{color:inherit}
+.bnav{background:rgba(255,255,255,.97);border:1px solid #e6e8ee;box-shadow:0 12px 36px rgba(7,12,26,.22)}
+.bnav button{color:#6b7484}.bnav button[aria-current=page]{color:#e95b2b;background:#fff0e9}
+.motivation{height:clamp(190px,23vw,300px);border-radius:22px;box-shadow:0 16px 36px rgba(0,0,0,.2);margin-bottom:22px}
+.motivation-shade{background:linear-gradient(90deg,rgba(18,22,37,.08),rgba(18,22,37,.86) 78%),linear-gradient(0deg,rgba(18,22,37,.3),transparent 70%)}
+.motivation-copy{padding:clamp(20px,3vw,38px)}
+.motivation-copy b{font-size:clamp(22px,2.4vw,34px);max-width:620px}
+.motivation-copy p{font-size:15px}
+#pg-home #homeMain{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:18px;align-items:start}
+#pg-home #homeMain>.hero{grid-column:1;grid-row:1;padding:26px}
+#pg-home #homeMain>#homeWarn{grid-column:1;grid-row:2}
+#pg-home #homeMain>.grid2{grid-column:2;grid-row:1 / span 3;margin-top:0!important;gap:14px}
+#pg-home #homeMain>h2{grid-column:1;grid-row:3;margin-top:8px}
+#pg-home #homeMain>#slots{grid-column:1;grid-row:4}
+#pg-home #homeMain>.row-btns{grid-column:1}
+#pg-home #homeMain>.row-btns:nth-last-child(2){grid-row:5}
+#pg-home #homeMain>.row-btns:last-child{grid-row:6}
+#pg-meals #foodList,#pg-fav #favList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#pg-meals .food,#pg-fav .food{margin:0}
+#pg-meals>.field{max-width:720px}
+#pg-setup #setupForm,#pg-acc #accGuest,#pg-acc #accUser{max-width:850px}
+@media(min-width:1200px){
+ main{padding-left:52px;padding-right:52px}
+ .page{max-width:1320px;margin:0 auto}
+ #pg-home #homeMain{grid-template-columns:minmax(0,1.12fr) minmax(390px,.88fr);gap:22px}
+}
+@media(max-width:899px){
+ main{padding:16px 18px 110px}
+ #pg-home #homeMain{display:block}
+ #pg-home #homeMain>.grid2{margin-top:14px!important}
+ #pg-meals #foodList,#pg-fav #favList{display:block}
+ #pg-meals .food,#pg-fav .food{margin-bottom:10px}
+ .bnav{left:50%;transform:translateX(-50%);width:100%;max-width:620px;bottom:0;border-radius:18px 18px 0 0}
+ h1{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){.motivation img,.hero .ring,.stat .bar i::after{animation:none!important}}
+
 </style>
 </head>
 <body>
