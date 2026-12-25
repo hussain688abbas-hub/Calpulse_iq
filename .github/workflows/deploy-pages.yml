@@ -60,7 +60,7 @@ jobs:
           cp index.html site/index.html
           test -s site/index.html
           grep -q 'id="introLanding"' site/index.html
-          grep -q 'ابدأ مجاناً' site/index.html
+          grep -q 'إنشاء حساب' site/index.html
           echo 'Published the maintained root index.html with the welcome landing page.'
 
       - name: Configure GitHub Pages
