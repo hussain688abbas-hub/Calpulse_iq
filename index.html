@@ -854,10 +854,30 @@ main{max-width:1320px;padding-top:30px}
     });
     drawFoods();
   }
-  $('#search').addEventListener('input',e=>{ curQ=e.target.value.trim(); drawFoods(); });
+  let remoteFoodResults=[], remoteSearchSeq=0;
+  $('#search').addEventListener('input',e=>{
+    curQ=e.target.value.trim(); remoteFoodResults=[]; remoteSearchSeq++; drawFoods();
+    if(curQ.length>=2) searchRemoteFoods(curQ,remoteSearchSeq);
+  });
+  async function searchRemoteFoods(q,seq){
+    if(!sb || !q || q.length<2) return;
+    try{
+      const {data,error}=await sb.rpc('search_foods',{p_query:q,p_limit:20});
+      if(error || seq!==remoteSearchSeq || q!==curQ) return;
+      remoteFoodResults=(data||[]).map(r=>({
+        id:'db-'+r.food_id,n:r.name_ar,s:(r.name_en||'')+' · '+(r.nutrient_status==='verified'?'بيانات غذائية معتمدة':'البيانات الغذائية قيد التحقق'),
+        ic:r.is_traditional_iq?'🍲':'🥗',c:[],v:[],pendingReview:r.nutrient_status!=='verified',
+        db:r
+      }));
+      drawFoods();
+    }catch(e){ /* Keep local search available if the database is unreachable. */ }
+  }
   function drawFoods(){
     const list=$('#foodList'); list.innerHTML='';
-    const items=FOODS.filter(f=>curQ?(f.n.includes(curQ)||f.s.includes(curQ)):f.c.includes(curCat));
+    const local=FOODS.filter(f=>curQ?(f.n.includes(curQ)||f.s.includes(curQ)):f.c.includes(curCat));
+    const localNames=new Set(local.map(f=>f.n.trim()));
+    const remote=curQ?remoteFoodResults.filter(f=>!localNames.has(f.n.trim())):[];
+    const items=[...local,...remote];
     if(!items.length){ list.innerHTML='<p class="empty">ما لقينا شي. جرّب كلمة ثانية.</p>'; return; }
     items.forEach(f=>list.appendChild(foodCard(f)));
   }
@@ -879,6 +899,11 @@ main{max-width:1320px;padding-top:30px}
   }
   let uid=0;
   function build(f,box){
+    if(!f.v || !f.v.length){
+      const msg=document.createElement('div'); msg.className='note';
+      msg.textContent='هذا الطعام موجود بقاعدة CalPulse، لكن قيمه الغذائية ما زالت قيد التحقق من المصدر. لن نحسب سعراته أو نضيفه للوجبة قبل اعتماد البيانات.';
+      box.appendChild(msg); return;
+    }
     let vi=0; const id='fd'+(++uid);
     if(f.v.length>1){
       const row=document.createElement('div'); row.className='chips'; row.setAttribute('role','group'); row.setAttribute('aria-label','طريقة التحضير');
